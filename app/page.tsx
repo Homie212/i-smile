@@ -198,8 +198,8 @@ export default function HomePage() {
       opacity: number
 
       constructor() {
-        this.x = Math.random() * canvas.width
-        this.y = Math.random() * canvas.height
+        this.x = Math.random() * (canvas?.width ?? 0)
+        this.y = Math.random() * (canvas?.height ?? 0)
         this.size = Math.random() * 2 + 1
         this.speedX = Math.random() * 1 - 0.5
         this.speedY = Math.random() * 1 - 0.5
@@ -210,13 +210,17 @@ export default function HomePage() {
         this.x += this.speedX
         this.y += this.speedY
 
-        if (this.x > canvas.width) this.x = 0
-        if (this.x < 0) this.x = canvas.width
-        if (this.y > canvas.height) this.y = 0
-        if (this.y < 0) this.y = canvas.height
+        const width = canvas?.width ?? 0
+        const height = canvas?.height ?? 0
+
+        if (this.x > width) this.x = 0
+        if (this.x < 0) this.x = width
+        if (this.y > height) this.y = 0
+        if (this.y < 0) this.y = height
       }
 
       draw() {
+        if (!ctx) return
         ctx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`
         ctx.beginPath()
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
