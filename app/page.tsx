@@ -60,7 +60,7 @@ const projectItems = [
     description: 'Real-time data visualization',
     tags: ['Vue.js', 'D3.js'],
     icon: <FaChartLine size={32} />,
-    gradient: 'from-purple-500 to-pink-500',
+    gradient: 'from-purple-800 to-pink-800',
   },
   {
     id: 'messaging',
@@ -69,7 +69,7 @@ const projectItems = [
     description: 'Real-time chat application',
     tags: ['Flutter', 'WebSocket'],
     icon: <FaComments size={32} />,
-    gradient: 'from-green-500 to-teal-500',
+    gradient: 'from-green-800 to-teal-800',
   },
   {
     id: 'restaurant',
@@ -78,7 +78,7 @@ const projectItems = [
     description: 'Online ordering system',
     tags: ['Next.js', 'Stripe'],
     icon: <FaUtensils size={32} />,
-    gradient: 'from-orange-500 to-red-500',
+    gradient: 'from-orange-800 to-red-800',
   },
 ]
 
@@ -354,7 +354,7 @@ export default function HomePage() {
       <nav className="fixed inset-x-0 top-0 z-50 bg-white/80 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800 backdrop-blur-lg transition-all duration-300">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between md:h-20">
-            <a href="#home" className="text-2xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent hover:scale-110 transition-transform duration-300">
+            <a href="#home" className="text-2xl font-bold bg-gradient-to-b from-primary via-secondary to-accent bg-clip-text text-transparent hover:scale-110 transition-transform duration-300">
               I-Smile
             </a>
             <div className="hidden md:flex items-center space-x-8">
@@ -410,17 +410,17 @@ export default function HomePage() {
         </div>
       </nav>
 
-      <main className="min-h-screen bg-slate-950 text-slate-100">
-        <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 pb-20 overflow-hidden">
+      <main className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+        <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 pb-20 overflow-hidden bg-white dark:bg-slate-950">
           <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
           <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="max-w-4xl mx-auto" style={{ animationDelay: '100ms' }}>
               <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-black leading-tight">
-                <span className="block text-slate-100 mb-2">Creative</span>
+                <span className="block  text-gray-600 dark:text-slate-300 mb-2">Creative</span>
                 <span className="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">Developer</span>
               </h1>
-              <p className="mt-6 text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto">
+              <p className="mt-6 text-lg sm:text-xl text-gray-600 dark:text-slate-400 max-w-2xl mx-auto">
                 Crafting digital experiences that inspire and innovate.
               </p>
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -447,7 +447,7 @@ export default function HomePage() {
                   <a
                     key={index}
                     href={item.href}
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900/80 text-slate-300 transition-transform duration-300 hover:-translate-y-1 hover:text-primary"
+                    className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-200 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 transition-transform duration-300 hover:-translate-y-1 hover:text-primary"
                   >
                     {item.icon}
                   </a>
@@ -502,7 +502,7 @@ export default function HomePage() {
                 { value: '42+', label: 'Happy Clients' },
                 { value: '4+', label: 'Years Experience' },
               ].map((stat) => (
-                <div key={stat.label} className="rounded-[2rem] bg-slate-950/90 p-8 text-center shadow-soft">
+                <div key={stat.label} className="rounded-[2rem] bg-slate-100 dark:bg-slate-950/90 p-8 text-center shadow-soft text-slate-900 dark:text-slate-100">
                   <p className="text-4xl font-bold text-transparent bg-gradient-to-r from-primary to-accent bg-clip-text">{stat.value}</p>
                   <p className="mt-3 text-slate-400">{stat.label}</p>
                 </div>
@@ -511,7 +511,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="portfolio" className="py-24 bg-slate-950 text-slate-100">
+        <section id="portfolio" className="py-24 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <h2 className="mt-4 text-4xl sm:text-5xl font-display font-black tracking-tight">My Portfolio</h2>
@@ -524,7 +524,7 @@ export default function HomePage() {
                   key={type}
                   type="button"
                   onClick={() => setActiveFilter(type)}
-                  className={`filter-btn rounded-full px-6 py-3 font-semibold transition ${activeFilter === type ? 'bg-gradient-to-r from-primary to-accent text-white shadow-soft' : 'bg-slate-900/80 text-slate-300 hover:bg-slate-900'}`}
+                  className={`filter-btn rounded-full px-6 py-3 font-semibold transition ${activeFilter === type ? 'bg-gradient-to-r from-primary to-accent text-white shadow-soft' : 'bg-slate-200 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-900'}`}
                 >
                   {type === 'all' ? 'All Projects' : type === 'web' ? 'Web Design' : type === 'app' ? 'Mobile Apps' : 'Branding'}
                 </button>
@@ -563,7 +563,7 @@ export default function HomePage() {
               <p className="mt-6 text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">What clients say about working with me</p>
             </div>
             <div className="relative max-w-4xl mx-auto">
-              <div className="testimonial-container min-h-[360px] overflow-hidden rounded-[2rem] bg-slate-900 p-8 shadow-soft">
+              <div className="testimonial-container min-h-[360px] overflow-hidden rounded-[2rem] bg-slate-100 dark:bg-slate-900 p-8 shadow-soft text-slate-900 dark:text-slate-100">
                 {testimonials.map((testimonial, index) => (
                   <div
                     key={testimonial.name}
@@ -574,16 +574,16 @@ export default function HomePage() {
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                           <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-r from-primary to-accent text-xl font-bold text-white">{testimonial.initials}</div>
                           <div>
-                            <h3 className="text-2xl font-semibold">{testimonial.name}</h3>
-                            <p className="text-slate-400">{testimonial.title}</p>
+                            <h3 className="text-2xl text-gray-900 dark:text-slate-100 font-semibold">{testimonial.name}</h3>
+                            <p className="text-slate-500 dark:text-slate-300">{testimonial.title}</p>
                           </div>
                         </div>
-                        <div className="flex gap-1 text-yellow-400">
+                        <div className="flex gap-1 m-6 text-yellow-400">
                           {[...Array(5)].map((_, starIndex) => (
                             <span key={starIndex}>★</span>
                           ))}
                         </div>
-                        <p className="text-lg leading-relaxed text-slate-300 italic">"{testimonial.quote}"</p>
+                        <p className="text-lg m-6 leading-relaxed text-slate-700 dark:text-slate-300 italic">"{testimonial.quote}"</p>
                       </div>
                     )}
                   </div>
@@ -620,7 +620,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="contact" className="py-24 bg-slate-950 text-slate-100">
+        <section id="contact" className="py-24 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <p className="text-sm uppercase tracking-[0.35em] text-primary font-semibold">Contact</p>
@@ -641,7 +641,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold">Email</h4>
-                      <a href="mailto:itukur212@gmail.com" className="text-slate-300 hover:text-white transition-colors">itukur212@gmail.com</a>
+                      <a href="mailto:itukur212@gmail.com" className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors">itukur212@gmail.com</a>
                     </div>
                   </div>
                   <div className="flex gap-4">
@@ -650,7 +650,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold">Phone</h4>
-                      <a href="tel:+1234567890" className="text-slate-300 hover:text-white transition-colors">+234 (706) 558-7373</a>
+                      <a href="tel:+2347065587313" className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors">+234 (706) 558-7373</a>
                     </div>
                   </div>
                   <div className="flex gap-4">
@@ -659,7 +659,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold">Location</h4>
-                      <p className="text-slate-300">GRA keffi, FCT, NG</p>
+                      <p className="text-slate-400 hover:text-slate-700 dark:hover:text-white">GRA keffi, FCT, NG</p>
                     </div>
                   </div>
                 </div>
@@ -673,7 +673,7 @@ export default function HomePage() {
                     <a
                       key={index}
                       href={item.href}
-                      className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-slate-900 text-slate-300 transition hover:bg-primary hover:text-white"
+                      className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition hover:bg-primary hover:text-white"
                     >
                       {item.icon}
                     </a>
@@ -683,45 +683,45 @@ export default function HomePage() {
 
               <form onSubmit={handleSubmit} className="space-y-6 rounded-[2rem] bg-white/5 p-8 shadow-soft backdrop-blur-xl">
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-200">Name *</label>
+                  <label className="mb-2 block text-sm font-semibold text-slate-400">Name <span className="text-red-400">*</span></label>
                   <input
                     type="text"
                     value={formState.name}
                     onChange={(event) => handleFormChange('name', event.target.value)}
                     required
-                    className="w-full rounded-3xl border border-slate-800 bg-slate-950 px-5 py-4 text-slate-100 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-3xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950 px-5 py-4 text-slate-900 dark:text-slate-100 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder-slate-400 dark:placeholder-slate-500"
                     placeholder="Your name"
                   />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-200">Email *</label>
+                  <label className="mb-2 block text-sm font-semibold text-slate-400">Email <span className="text-red-400">*</span></label>
                   <input
                     type="email"
                     value={formState.email}
                     onChange={(event) => handleFormChange('email', event.target.value)}
                     required
-                    className="w-full rounded-3xl border border-slate-800 bg-slate-950 px-5 py-4 text-slate-100 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-3xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950 px-5 py-4 text-slate-900 dark:text-slate-100 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder-slate-400 dark:placeholder-slate-500"
                     placeholder="your.email@example.com"
                   />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-200">Subject</label>
+                  <label className="mb-2 block text-sm font-semibold text-slate-400">Subject</label>
                   <input
                     type="text"
                     value={formState.subject}
                     onChange={(event) => handleFormChange('subject', event.target.value)}
-                    className="w-full rounded-3xl border border-slate-800 bg-slate-950 px-5 py-4 text-slate-100 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-3xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950 px-5 py-4 text-slate-900 dark:text-slate-100 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder-slate-400 dark:placeholder-slate-500"
                     placeholder="How can I help?"
                   />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-200">Message *</label>
+                  <label className="mb-2 block text-sm font-semibold text-slate-400">Message <span className="text-red-400">*</span></label>
                   <textarea
                     value={formState.message}
                     onChange={(event) => handleFormChange('message', event.target.value)}
                     required
                     rows={5}
-                    className="w-full rounded-3xl border border-slate-800 bg-slate-950 px-5 py-4 text-slate-100 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none"
+                    className="w-full rounded-3xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950 px-5 py-4 text-slate-900 dark:text-slate-100 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none placeholder-slate-400 dark:placeholder-slate-500"
                     placeholder="Tell me about your project..."
                   />
                 </div>
@@ -743,9 +743,9 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-slate-900 text-slate-300 py-12">
+      <footer className="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 py-12 transition-colors duration-300">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h3 className="text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">Portfolio</h3>
+          <h3 className="text-3xl font-bold bg-gradient-to-b from-primary to-accent bg-clip-text text-transparent">i-smile</h3>
           <p className="mt-4 text-slate-400">Crafting digital experiences that inspire and innovate.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-5">
             {[
@@ -757,13 +757,13 @@ export default function HomePage() {
               <a
                 key={index}
                 href={item.href}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-slate-800 text-slate-300 transition hover:bg-primary hover:text-white"
+                  className="inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition hover:bg-primary hover:text-white"
               >
                 {item.icon}
               </a>
             ))}
           </div>
-          <p className="mt-8 text-sm text-slate-500">&copy; 2026 Portfolio. All rights reserved.</p>
+          <p className="mt-8 text-sm text-slate-500">&copy; {new Date().getFullYear()} Portfolio. All rights reserved.</p>
         </div>
       </footer>
 
