@@ -664,21 +664,14 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  {[
-                    { icon: <FaGithub />, href: 'https://github.com/Homie212' },
-                    { icon: <FaLinkedin />, href: 'https://www.linkedin.com/in/ibrahim-tukur-b76519247' },
-                    { icon: <FaTwitter />, href: 'https://www.x.com/@homie212' },
-                    { icon: <FaWhatsapp />, href: 'https://wa.me/qr/42ETMW2SVDJBM1' },
-                  ].map((item, index) => (
-                    <a
-                      key={index}
-                      href={item.href}
-                      className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition hover:bg-primary hover:text-white"
-                    >
-                      {item.icon}
-                    </a>
-                  ))}
-                </div>
+                    <div className="flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-r from-secondary to-accent text-white">
+                      <FaWhatsapp />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold">whatsapp</h4>
+                      <a href="https://wa.me/qr/2347065587313" className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors">+234 (706) 558-7373</a>
+                    </div>
+                  </div>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6 rounded-[2rem] bg-white/5 p-8 shadow-soft backdrop-blur-xl">
